@@ -5,6 +5,7 @@ import MoodManager from './MoodManager';
 import { PlayIcon, PauseIcon, SkipForwardIcon, SkipBackIcon, ShuffleIcon, RepeatIcon, DownloadSimpleIcon, ShareIcon, CopySimpleIcon } from '@phosphor-icons/react';
 import { AudioVisualizer } from 'react-audio-visualize';
 import MarqueeText from './MarqueeText';
+import SmokeAnimation from './SmokeAnimation';
 import useScrubSeek from '../hooks/useScrubSeek';
 import '../css/song-player.css';
 import '../css/modal.css';
@@ -19,6 +20,7 @@ export default function SongPlayer({ songIndex, setSongIndex, onSongTimeUpdate }
   const [audioBlob, setAudioBlob] = useState(null);
   const [vizWidth, setVizWidth] = useState(0);
   const [showUnlockOverlay, setShowUnlockOverlay] = useState(false);
+  const [showSmoke, setShowSmoke] = useState(false);
   const [showDownloadModal, setShowDownloadModal] = useState(false);
   const [downloadFormat, setDownloadFormat] = useState('mp3');
   const [downloadEmail, setDownloadEmail] = useState('');
@@ -50,6 +52,7 @@ export default function SongPlayer({ songIndex, setSongIndex, onSongTimeUpdate }
       try {
         await Howler.ctx.resume();
         setAudioUnlocked(true);
+        setShowSmoke(true);
       } catch (error) {
         console.warn('Failed to unlock audio context:', error);
       }
@@ -218,6 +221,8 @@ export default function SongPlayer({ songIndex, setSongIndex, onSongTimeUpdate }
     return () => clearInterval(interval);
   }, [isPlaying, onSongTimeUpdate, current.title]);
 
+  const handleSmokeComplete = () => setShowSmoke(false);
+
   const togglePlayPause = async () => {
     await unlockAudio();
     
@@ -319,6 +324,15 @@ export default function SongPlayer({ songIndex, setSongIndex, onSongTimeUpdate }
                 currentTime={elapsed}
               />
             </div>
+          </div>
+        )}
+        {showSmoke && (
+          <div className="smoke-intro">
+            <SmokeAnimation
+              text="Welcome to the Experience"
+              isVisible={showSmoke}
+              onComplete={handleSmokeComplete}
+            />
           </div>
         )}
         <div className="player-controls">
