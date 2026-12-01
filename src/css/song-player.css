@@ -103,6 +103,11 @@
   pointer-events: auto;
   opacity: 0.3;
   transition: opacity 250ms ease;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  caret-color: transparent;
 }
 .waveform-overlay.overlay-visible { opacity: 1; }
 .waveform-overlay.overlay-hidden { opacity: 0; pointer-events: none; }
