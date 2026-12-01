@@ -157,9 +157,19 @@
   .about-window, .contact-form {
     top: 12px;
     bottom: calc(100vh*0.1 + 32px);
-    width: 80%;
+    width: 90%;
+    max-height: 75vh;
+    padding: 0.8rem;
     overflow-y: scroll;
     overflow-x: hidden;
+  }
+
+  .about-header h2, .contact-header h2 {
+    font-size: 1.2rem;
+  }
+
+  .about-body, .contact-body {
+    padding: 0.2rem 0.5rem;
   }
   .about-header, .contact-header {
     padding: .1rem;
