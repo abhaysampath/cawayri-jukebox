@@ -1,5 +1,9 @@
 # Cawayri Jukebox
 
+> **Moved:** The Cawayri Jukebox now lives at
+> [perfecttimeto.com/jukebox](https://perfecttimeto.com/jukebox).
+> `cawayri.com` permanently redirects there.
+
 A Brooklyn-based electronic music jukebox featuring original tracks that blend Bollywood, dreamy textures, and 90s R&B influences.
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
