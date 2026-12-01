@@ -6,6 +6,7 @@ import { PlayIcon, PauseIcon, SkipForwardIcon, SkipBackIcon, ShuffleIcon, Repeat
 import { AudioVisualizer } from 'react-audio-visualize';
 import MarqueeText from './MarqueeText';
 import SmokeAnimation from './SmokeAnimation';
+import Waveform from './Waveform';
 import useScrubSeek from '../hooks/useScrubSeek';
 import '../css/song-player.css';
 import '../css/modal.css';
@@ -286,6 +287,7 @@ export default function SongPlayer({ songIndex, setSongIndex, onSongTimeUpdate }
       )}
       
       <div ref={playerRef} className="song-player" onClick={unlockAudio}>
+        <Waveform isPlaying={isPlaying} />
         <h3 className="title-artist">
           {current.title} – {current.artist || 'Cawayri'}
         </h3>
